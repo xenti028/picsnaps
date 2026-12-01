@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="screen-orientation" content="portrait">
+<title>PicSnaps - your memories, kept</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="star" viewBox="0 0 100 100"><path d="M50 6 L61 38 L94 36 L67 57 L78 90 L50 70 L22 91 L33 57 L6 37 L40 38 Z M48 12 L40 44 L12 40" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 100 100"><path d="M50 88 C20 66 8 48 12 30 C17 12 40 12 50 32 C60 10 86 14 88 32 C90 50 74 68 50 88 Z M30 24 L22 36" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="zig" viewBox="0 0 100 100"><path d="M24 8 L74 20 L30 44 L78 58 L36 90" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="spark" viewBox="0 0 100 100"><path d="M50 4 C54 34 66 46 96 50 C66 54 54 66 50 96 C46 66 34 54 4 50 C34 46 46 34 50 4 Z" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 100 100"><path d="M8 88 C14 50 40 22 84 16 M60 8 L86 16 L72 40" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="warn" viewBox="0 0 100 100"><path d="M50 10 L94 86 L8 88 Z M50 36 L50 62 M50 74 L50 76" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="rotate"><svg class="d"><use href="#warn"/></svg><p>turn your phone upright!</p></div>
+
+<main id="app" data-s="s-home">
+  <div class="brand">PicSnaps</div>
+  <!-- 1 welcome -->
+  <section id="s-home" class="screen on">
+    <svg class="d a1"><use href="#star"/></svg><svg class="d a2"><use href="#heart"/></svg>
+    <svg class="d a3"><use href="#zig"/></svg><svg class="d a4"><use href="#spark"/></svg>
+    <h1>Pic<br>Snaps</h1>
+    <p class="sub">your memories, kept.</p>
+    <button class="btn big" data-go="s-count">start!</button>
+  </section>
+
+  <!-- 1 how many photos -->
+  <section id="s-count" class="screen">
+    <small class="step">step 1 of 4</small>
+    <h2>how many photos?</h2>
+    <div class="cards">
+      <button class="card" data-n="1"><div class="mini g1"><i></i></div><b>1 photo</b><small>just one</small></button>
+      <button class="card" data-n="2"><div class="mini gs2"><i></i><i></i></div><b>2 photos</b><small>a duo</small></button>
+      <button class="card" data-n="3"><div class="mini gs"><i></i><i></i><i></i></div><b>3 photos</b><small>a trio</small></button>
+      <button class="card" data-n="4"><div class="mini g2"><i></i><i></i><i></i><i></i></div><b>4 photos</b><small>the classic</small></button>
+    </div>
+  </section>
+
+  <!-- 2 fullscreen capture -->
+  <section id="s-cam" class="screen">
+    <video id="cv" playsinline muted autoplay></video><canvas id="still"></canvas>
+    <span class="pill" id="shot">photo 1 of 4</span><span class="pill live"><i class="dot"></i>live</span>
+    <div class="cbar">
+      <p id="cnote">each shot counts down from 3 seconds</p>
+      <div class="row"><button class="btn sm" id="cback">back</button><button class="btn big" id="go">start!</button></div>
+    </div>
+  </section>
+
+  <!-- 3 layout / mirror / move + zoom -->
+  <section id="s-edit" class="screen">
+    <small class="step">step 3 of 4</small>
+    <h2>pick your look</h2>
+    <div class="pvwrap"><canvas id="pv"></canvas></div>
+    <p class="hint2">tap a photo, then drag to move or pinch to zoom</p>
+    <div id="thumbs"></div>
+    <input type="range" id="zoom" min="1" max="3" step="0.01" value="1" aria-label="zoom">
+    <div class="row"><button class="btn sm" id="mirror" aria-pressed="true">mirror: on</button><button class="btn sm" id="reset">reset</button><button class="btn sm" id="retake">retake</button></div>
+    <button class="btn big" id="ok">looks good!</button>
+  </section>
+
+  <!-- 4 result -->
+  <section id="s-done" class="screen">
+    <small class="step">step 4 of 4</small>
+    <h2>all done!</h2>
+    <div class="res">
+      <div class="paper" id="paper"><canvas id="bw"></canvas></div>
+      <div class="qrbox">
+        <div id="qr"><span class="spin">...</span></div>
+        <p id="qrmsg">making your color copy</p>
+        <svg class="d a5"><use href="#arrow"/></svg>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn sm" id="print">print</button>
+      <button class="btn sm" id="dl">save b&amp;w</button>
+      <button class="btn sm" id="again">new session</button>
+    </div>
+  </section>
+
+  <!-- idle -->
+  <section id="s-idle" class="screen">
+    <svg class="d f f1"><use href="#star"/></svg><svg class="d f f2"><use href="#heart"/></svg><svg class="d f f3"><use href="#zig"/></svg>
+    <svg class="d f f4"><use href="#spark"/></svg><svg class="d f f5"><use href="#arrow"/></svg><svg class="d f f6"><use href="#warn"/></svg>
+    <h1>Pic<br>Snaps</h1>
+    <p class="sub blink">tap anywhere to play!</p>
+  </section>
+</main>
+<div id="printSheet"><img id="printImg" alt=""></div>
+<div id="flash"></div>
+<div id="count"></div>
+<script src="qrcode.js"></script>
+<script src="picsnaps.config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

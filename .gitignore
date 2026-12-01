@@ -1,0 +1,10 @@
+# secrets / local config - never commit
+.dev.vars
+picsnaps/picsnaps.config.js
+
+# tooling
+node_modules/
+.wrangler/
+*.log
+.DS_Store
+Thumbs.db

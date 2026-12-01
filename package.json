@@ -1,0 +1,10 @@
+{
+  "name": "picsnaps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PicSnaps thermal photobooth: local booth app + Cloudflare Pages digital-copy gallery",
+  "scripts": {
+    "dev": "npx wrangler pages dev public --r2=PHOTOS --kv=SESSIONS --port 8788",
+    "booth": "cd picsnaps && python3 -m http.server 8000"
+  }
+}
