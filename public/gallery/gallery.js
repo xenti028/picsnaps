@@ -100,7 +100,7 @@
     if (res.status === 410) return message('⌛', 'This link has expired', 'Photos are kept for a limited time and have now been deleted. Ask the photobooth staff if you need help.');
     if (res.status === 200 && data.status === 'complete') return render(data);
     // not found / still being prepared: retry a few times (the booth may have only just finished uploading)
-    if ((res.status === 404 || res.status === 202) && attempt < 4) {
+    if ((res.status === 202 && attempt < 60) || (res.status === 404 && attempt < 10)) {   // guests may scan while the booth is still uploading
       show(el('p', 'note', 'Getting your photos ready...'));
       return setTimeout(function () { load(attempt + 1); }, 3000);
     }
